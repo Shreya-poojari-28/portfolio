@@ -27,7 +27,8 @@ export default function About({ profile }) {
           )}
         </div>
         <div className="about__text reveal">
-          {profile.about.split(/\n{2,}/).map((para, i) => (
+          {/* Blank lines split paragraphs; the admin textarea may save Windows line breaks (\r\n) */}
+          {profile.about.split(/\r?\n\s*\r?\n/).map((para) => para.trim()).filter(Boolean).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
         </div>
