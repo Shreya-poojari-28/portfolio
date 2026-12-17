@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { formatMonth, hostOf } from '../format'
-import { CalendarIcon, ExternalIcon, GithubIcon, ImagesIcon, StarIcon } from './Icons'
+import CoverCarousel from './CoverCarousel'
+import { CalendarIcon, ExternalIcon, GithubIcon, StarIcon } from './Icons'
 import Lightbox from './Lightbox'
 import SectionHeader from './SectionHeader'
 
 const CLAMP_AT = 140 // characters; longer descriptions get a "Read more" toggle
 
-function ProjectCard({ project, onOpenGallery }) {
+function ProjectCard({ project, onOpenGallery, delay }) {
   const [expanded, setExpanded] = useState(false)
   const shots = project.screenshots || []
   const long = (project.description || '').length > CLAMP_AT
@@ -20,14 +21,7 @@ function ProjectCard({ project, onOpenGallery }) {
           {host && <em>{host}</em>}
         </div>
         {shots.length > 0 ? (
-          <button type="button" className="project__cover" onClick={() => onOpenGallery(project, 0)} aria-label={`Open ${shots.length} screenshot${shots.length > 1 ? 's' : ''} of ${project.name}`}>
-            <img src={shots[0]} alt={`${project.name} screenshot`} loading="lazy" />
-            {shots.length > 1 && (
-              <span className="project__count">
-                <ImagesIcon size={14} /> {shots.length}
-              </span>
-            )}
-          </button>
+          <CoverCarousel name={project.name} images={shots} delay={delay} onOpen={(i) => onOpenGallery(project, i)} />
         ) : (
           <div className="project__cover project__cover--empty" aria-hidden="true">{project.name}</div>
         )}
@@ -98,8 +92,8 @@ export default function Projects({ projects }) {
       <div className="container">
         <SectionHeader id="projects-title" kicker="Selected work" title="Projects" subtitle="Click a screenshot to see the full gallery." />
         <div className="projects-grid">
-          {sorted.map((p) => (
-            <ProjectCard key={p._id} project={p} onOpenGallery={(project, index) => setGallery({ project, index })} />
+          {sorted.map((p, i) => (
+            <ProjectCard key={p._id} project={p} delay={(i % 3) * 900} onOpenGallery={(project, index) => setGallery({ project, index })} />
           ))}
         </div>
       </div>
