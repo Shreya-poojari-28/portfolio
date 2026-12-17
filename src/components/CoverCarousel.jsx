@@ -91,7 +91,10 @@ export default function CoverCarousel({ name, images, onOpen, delay = 0 }) {
       aria-label={`${name} screenshots`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      // Only tabbing in pauses it. A mouse click also focuses the button it hits, and closing the
+      // gallery puts focus back on the cover (with no previous element, so relatedTarget is null);
+      // counting those would leave it paused until you click somewhere else.
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible') && e.relatedTarget != null)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
