@@ -34,12 +34,33 @@ export function mergeProfile(remote) {
   return merged
 }
 
+// Footer settings from admin → Footer. Booleans fall back to "on" so an older API still gets the full footer.
+export const DEFAULT_FOOTER = {
+  tagline: '',
+  links: [],
+  copyright: '© {year} {name}. All rights reserved.',
+  note: 'Built with React, Node.js & MongoDB',
+  showSkillsTicker: true,
+  showNavigation: true,
+  showBackToTop: true,
+}
+
+export function mergeFooter(remote) {
+  if (!remote || typeof remote !== 'object') return { ...DEFAULT_FOOTER }
+  return {
+    ...DEFAULT_FOOTER,
+    ...remote,
+    links: Array.isArray(remote.links) ? remote.links.filter((l) => l?.label && l?.url) : [],
+  }
+}
+
 function normalise(raw) {
   return {
     skills: Array.isArray(raw?.skills) ? raw.skills : [],
     projects: Array.isArray(raw?.projects) ? raw.projects : [],
     experiences: Array.isArray(raw?.experiences) ? raw.experiences : [],
     profile: mergeProfile(raw?.profile),
+    footer: mergeFooter(raw?.footer),
   }
 }
 

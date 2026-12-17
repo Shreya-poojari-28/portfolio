@@ -7,7 +7,8 @@ import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import { ErrorScreen, Skeleton } from './components/States'
-import { mergeProfile, usePortfolio } from './usePortfolio'
+import SiteFooter from './components/SiteFooter'
+import { mergeFooter, mergeProfile, usePortfolio } from './usePortfolio'
 
 // Fades sections in as they scroll into view. CSS only hides them when motion is allowed
 // and this class is on <html>, so content is never lost if this doesn't run.
@@ -75,12 +76,12 @@ export default function App({ initialData = null }) {
           </>
         )}
       </main>
-      <footer className="footer">
-        <div className="container footer__inner">
-          <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p className="muted">Built with React</p>
-        </div>
-      </footer>
+      <SiteFooter
+        profile={profile}
+        footer={data?.footer || mergeFooter(null)}
+        navLinks={data ? links : []}
+        skills={data ? skills : []}
+      />
     </>
   )
 }
