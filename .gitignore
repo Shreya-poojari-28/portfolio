@@ -1,0 +1,6 @@
+# Never commit dependencies, builds or secrets
+node_modules/
+dist/
+.env
+.env.*
+!.env.example

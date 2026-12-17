@@ -1,0 +1,84 @@
+import { useEffect } from 'react'
+import About from './components/About'
+import Contact from './components/Contact'
+import Experience from './components/Experience'
+import Hero from './components/Hero'
+import Navbar from './components/Navbar'
+import Projects from './components/Projects'
+import Skills from './components/Skills'
+import { ErrorScreen, Skeleton } from './components/States'
+import { mergeProfile, usePortfolio } from './usePortfolio'
+
+// Fades sections in as they scroll into view. CSS only hides them when motion is allowed
+// and this class is on <html>, so content is never lost if this doesn't run.
+function useReveal(deps) {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    document.documentElement.classList.add('reveal-on')
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible')
+            io.unobserve(e.target)
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    )
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, deps) // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+export default function App() {
+  const { data, status, slow, retry } = usePortfolio()
+  const profile = data?.profile || mergeProfile(null)
+
+  useEffect(() => {
+    if (profile.name) document.title = profile.role ? `${profile.name} · ${profile.role}` : `${profile.name} · Portfolio`
+    if (profile.intro) document.querySelector('meta[name="description"]')?.setAttribute('content', profile.intro)
+  }, [profile.name, profile.role, profile.intro])
+
+  useReveal([data])
+
+  const skills = data?.skills || []
+  const projects = data?.projects || []
+  const experiences = data?.experiences || []
+
+  // Links only for sections that actually have content
+  const links = [
+    { href: '#about', label: 'About', show: Boolean(profile.about) },
+    { href: '#skills', label: 'Skills', show: skills.length > 0 },
+    { href: '#projects', label: 'Projects', show: projects.length > 0 },
+    { href: '#experience', label: 'Experience', show: experiences.length > 0 },
+    { href: '#contact', label: 'Contact', show: true },
+  ].filter((l) => l.show)
+
+  return (
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Navbar name={profile.name} links={data ? links : []} />
+      <main id="main">
+        <span id="top" />
+        {status === 'error' && !data && <ErrorScreen onRetry={retry} />}
+        {status === 'loading' && !data && <Skeleton slow={slow} />}
+        {data && (
+          <>
+            <Hero profile={profile} skills={skills} projects={projects} experiences={experiences} />
+            {profile.about && <About profile={profile} />}
+            {skills.length > 0 && <Skills skills={skills} />}
+            {projects.length > 0 && <Projects projects={projects} />}
+            {experiences.length > 0 && <Experience experiences={experiences} />}
+            <Contact profile={profile} />
+          </>
+        )}
+      </main>
+      <footer className="footer">
+        <div className="container footer__inner">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <p className="muted">Built with React</p>
+        </div>
+      </footer>
+    </>
+  )
+}
