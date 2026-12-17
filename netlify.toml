@@ -1,0 +1,32 @@
+# Netlify settings live here, so the site rebuilds the same way every time.
+[build]
+  command = "npm run build"   # also pre-renders the page for SEO (scripts/prerender.js)
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Public values only: the frontend never holds secrets.
+  VITE_API_BASE_URL = "https://portfolio-admin-api-4pwt.onrender.com"
+  # VITE_SITE_URL is set in the Netlify UI (Site configuration → Environment variables)
+  # once the site has its address, so a custom domain can be added later without a code change.
+
+# Built JS/CSS have a hash in their name, so browsers can keep them forever
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The page itself must always be re-checked, or visitors could see an old build
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
