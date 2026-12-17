@@ -1,6 +1,7 @@
 # Never commit dependencies, builds or secrets
 node_modules/
 dist/
+dist-server/
 .env
 .env.*
 !.env.example

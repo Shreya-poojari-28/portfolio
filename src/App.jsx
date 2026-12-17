@@ -30,14 +30,16 @@ function useReveal(deps) {
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-export default function App() {
-  const { data, status, slow, retry } = usePortfolio()
+export default function App({ initialData = null }) {
+  const { data, status, slow, retry } = usePortfolio(initialData)
   const profile = data?.profile || mergeProfile(null)
 
+  // Same title rule as scripts/prerender.js: the Profile role, else the current job's title
+  const titleRole = profile.role || data?.experiences?.find((e) => !e.endDate)?.role || ''
   useEffect(() => {
-    if (profile.name) document.title = profile.role ? `${profile.name} · ${profile.role}` : `${profile.name} · Portfolio`
+    if (profile.name) document.title = titleRole ? `${profile.name} · ${titleRole}` : `${profile.name} · Portfolio`
     if (profile.intro) document.querySelector('meta[name="description"]')?.setAttribute('content', profile.intro)
-  }, [profile.name, profile.role, profile.intro])
+  }, [profile.name, titleRole, profile.intro])
 
   useReveal([data])
 

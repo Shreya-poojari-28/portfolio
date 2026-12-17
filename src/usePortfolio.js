@@ -45,10 +45,12 @@ function normalise(raw) {
 
 /**
  * Loads the portfolio data. Shows cached data at once, then refreshes in the background.
+ * `initial` is the snapshot baked into the HTML at build time (see scripts/prerender.js),
+ * used when this browser has no cache yet, so the page never starts empty.
  * status: 'loading' | 'ready' | 'error'
  */
-export function usePortfolio() {
-  const cached = useRef(readCache())
+export function usePortfolio(initial = null) {
+  const cached = useRef(readCache() || initial)
   const [data, setData] = useState(() => (cached.current ? normalise(cached.current) : null))
   const [status, setStatus] = useState(cached.current ? 'ready' : 'loading')
   const [slow, setSlow] = useState(false)
