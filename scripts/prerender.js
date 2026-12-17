@@ -102,7 +102,10 @@ function buildSeo(data) {
     ...(p.email && { email: `mailto:${p.email}` }),
     ...(p.location && { homeLocation: { '@type': 'Place', name: p.location } }),
     ...(sameAs.length && { sameAs }),
-    ...(skills.length && { knowsAbout: skills.map((s) => s.name) }),
+    // Skills and AI tools both count as things the person knows
+    ...((skills.length || data.aiTools?.length) && {
+      knowsAbout: [...skills.map((s) => s.name), ...(data.aiTools || []).map((t) => t.name)],
+    }),
     ...(current && {
       worksFor: { '@type': 'Organization', name: current.company, ...(current.companyUrl && { url: current.companyUrl }) },
     }),

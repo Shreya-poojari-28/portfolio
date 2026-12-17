@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import About from './components/About'
+import AiTools from './components/AiTools'
 import Contact from './components/Contact'
 import Experience from './components/Experience'
 import Hero from './components/Hero'
@@ -47,11 +48,13 @@ export default function App({ initialData = null }) {
   const skills = data?.skills || []
   const projects = data?.projects || []
   const experiences = data?.experiences || []
+  const aiTools = data?.aiTools || []
 
   // Links only for sections that actually have content
   const links = [
     { href: '#about', label: 'About', show: Boolean(profile.about) },
     { href: '#skills', label: 'Skills', show: skills.length > 0 },
+    { href: '#ai-tools', label: 'AI Tools', show: aiTools.length > 0 },
     { href: '#projects', label: 'Projects', show: projects.length > 0 },
     { href: '#experience', label: 'Experience', show: experiences.length > 0 },
     { href: '#contact', label: 'Contact', show: true },
@@ -70,6 +73,7 @@ export default function App({ initialData = null }) {
             <Hero profile={profile} skills={skills} projects={projects} experiences={experiences} />
             {profile.about && <About profile={profile} />}
             {skills.length > 0 && <Skills skills={skills} />}
+            {aiTools.length > 0 && <AiTools tools={aiTools} />}
             {projects.length > 0 && <Projects projects={projects} />}
             {experiences.length > 0 && <Experience experiences={experiences} />}
             <Contact profile={profile} />

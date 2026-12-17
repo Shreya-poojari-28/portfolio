@@ -59,6 +59,7 @@ function normalise(raw) {
     skills: Array.isArray(raw?.skills) ? raw.skills : [],
     projects: Array.isArray(raw?.projects) ? raw.projects : [],
     experiences: Array.isArray(raw?.experiences) ? raw.experiences : [],
+    aiTools: Array.isArray(raw?.aiTools) ? raw.aiTools : [],
     profile: mergeProfile(raw?.profile),
     footer: mergeFooter(raw?.footer),
   }
