@@ -2,6 +2,8 @@
 
 My public portfolio website, built with React and Vite.
 
+**Live:** https://shreya-poojari.netlify.app (Netlify deploys every push to `main`)
+
 All content (profile, skills, projects, experience) comes from my
 [portfolio-admin](https://github.com/Shreya-poojari-28/portfolio-admin) backend through one
 read-only endpoint, `GET /public/portfolio`, so everything is edited in the admin panel, not here.
