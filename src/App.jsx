@@ -11,6 +11,7 @@ import { ErrorScreen, Skeleton } from './components/States'
 import SiteFooter from './components/SiteFooter'
 import { mergeFooter, mergeProfile, usePortfolio } from './usePortfolio'
 import { useSectionRoutes } from './useSectionRoutes'
+import { trackSections } from './analytics'
 
 // Fades sections in as they scroll into view. CSS only hides them when motion is allowed
 // and this class is on <html>, so content is never lost if this doesn't run.
@@ -46,6 +47,10 @@ export default function App({ initialData = null }) {
 
   useReveal([data])
   useSectionRoutes(Boolean(data)) // /about, /projects… instead of #about
+
+  // Which sections visitors scroll to, for the admin Dashboard (once the sections exist)
+  const hasData = Boolean(data)
+  useEffect(() => (hasData ? trackSections() : undefined), [hasData])
 
   const skills = data?.skills || []
   const projects = data?.projects || []

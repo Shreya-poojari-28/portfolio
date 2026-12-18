@@ -1,7 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { trackPageView } from './analytics'
 import './styles.css'
+
+trackPageView() // anonymous visit count for the admin Dashboard (see analytics.js)
 
 // The build bakes the portfolio data into the page (scripts/prerender.js), so the first
 // paint has real content even while the free backend is still waking up.
