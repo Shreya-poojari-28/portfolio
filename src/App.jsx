@@ -10,6 +10,7 @@ import Skills from './components/Skills'
 import { ErrorScreen, Skeleton } from './components/States'
 import SiteFooter from './components/SiteFooter'
 import { mergeFooter, mergeProfile, usePortfolio } from './usePortfolio'
+import { useSectionRoutes } from './useSectionRoutes'
 
 // Fades sections in as they scroll into view. CSS only hides them when motion is allowed
 // and this class is on <html>, so content is never lost if this doesn't run.
@@ -44,6 +45,7 @@ export default function App({ initialData = null }) {
   }, [profile.name, titleRole, profile.intro])
 
   useReveal([data])
+  useSectionRoutes(Boolean(data)) // /about, /projects… instead of #about
 
   const skills = data?.skills || []
   const projects = data?.projects || []
@@ -52,12 +54,12 @@ export default function App({ initialData = null }) {
 
   // Links only for sections that actually have content
   const links = [
-    { href: '#about', label: 'About', show: Boolean(profile.about) },
-    { href: '#skills', label: 'Skills', show: skills.length > 0 },
-    { href: '#ai-tools', label: 'AI Tools', show: aiTools.length > 0 },
-    { href: '#projects', label: 'Projects', show: projects.length > 0 },
-    { href: '#experience', label: 'Experience', show: experiences.length > 0 },
-    { href: '#contact', label: 'Contact', show: true },
+    { href: '/about', label: 'About', show: Boolean(profile.about) },
+    { href: '/skills', label: 'Skills', show: skills.length > 0 },
+    { href: '/ai-tools', label: 'AI Tools', show: aiTools.length > 0 },
+    { href: '/projects', label: 'Projects', show: projects.length > 0 },
+    { href: '/experience', label: 'Experience', show: experiences.length > 0 },
+    { href: '/contact', label: 'Contact', show: true },
   ].filter((l) => l.show)
 
   return (

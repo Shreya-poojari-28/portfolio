@@ -56,7 +56,7 @@ export default function Hero({ profile, skills, projects, experiences }) {
 
           <div className="hero__cta">
             {projects.length > 0 && (
-              <a href="#projects" className="btn btn--primary">
+              <a href="/projects" className="btn btn--primary">
                 View projects <ArrowRight size={16} />
               </a>
             )}
@@ -116,7 +116,7 @@ export default function Hero({ profile, skills, projects, experiences }) {
           )}
 
           {latest && (
-            <a href="#projects" className="glance__latest">
+            <a href="/projects" className="glance__latest">
               <span className="glance__label">Latest project</span>
               <strong>{latest.name}</strong>
               <span className="muted">{formatMonth(latest.completedOn)}</span>

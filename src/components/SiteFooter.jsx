@@ -52,7 +52,7 @@ export default function SiteFooter({ profile, footer, navLinks, skills }) {
           <div className="site-footer__grid">
             {/* Brand */}
             <div className="site-footer__brand">
-              <a href="#top" className="site-footer__id">
+              <a href="/" className="site-footer__id">
                 {profile.photo ? (
                   <img src={profile.photo} alt="" width="48" height="48" loading="lazy" />
                 ) : (
@@ -129,7 +129,7 @@ export default function SiteFooter({ profile, footer, navLinks, skills }) {
             {copyright && <p>{copyright}</p>}
             {footer.note && <p className="muted">{footer.note}</p>}
             {footer.showBackToTop && (
-              <a href="#top" className="site-footer__top" aria-label="Back to top">
+              <a href="/" className="site-footer__top" aria-label="Back to top">
                 <ArrowRight size={18} />
               </a>
             )}

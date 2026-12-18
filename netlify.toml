@@ -10,6 +10,39 @@
   # VITE_SITE_URL is set in the Netlify UI (Site configuration → Environment variables)
   # once the site has its address, so a custom domain can be added later without a code change.
 
+# Section addresses (/about, /projects…) all serve the one page; the app then scrolls to the
+# section (src/useSectionRoutes.js). Only these paths, so other unknown URLs still get a 404.
+# Keep this list in step with SECTIONS in that file.
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/skills"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-tools"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/experience"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
 # Built JS/CSS have a hash in their name, so browsers can keep them forever
 [[headers]]
   for = "/assets/*"

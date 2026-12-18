@@ -45,7 +45,7 @@ export default function Navbar({ name, links }) {
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
-        <a href="#top" className="nav__brand" onClick={() => setOpen(false)}>
+        <a href="/" className="nav__brand" onClick={() => setOpen(false)}>
           <span className="nav__mark" aria-hidden="true">{initials(name) || '•'}</span>
           <span className="nav__name">{name}</span>
         </a>
