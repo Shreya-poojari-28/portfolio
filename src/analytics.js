@@ -1,7 +1,8 @@
 // Privacy-friendly visit counting for the admin Dashboard.
 //
 // Sends only: "a page was viewed", whether it's this browser's first visit today, the site it
-// came from (e.g. linkedin.com), phone or computer, and which sections were scrolled into view.
+// came from (e.g. linkedin.com), the tagged link if any (?ref=resume), the browser's time zone
+// (the backend turns it into a country), phone or computer, and which sections were viewed.
 // No cookies, no IDs, nothing personal. The backend only keeps daily totals.
 //
 // Your own visits: open the site once with ?notrack=1 and this browser stops being counted
@@ -18,15 +19,37 @@ const store = {
   remove: (key) => { try { localStorage.removeItem(key) } catch { /* ignore */ } },
 }
 
-// ?notrack=1 / ?notrack=0 flips the switch, then is removed from the address bar
-function readNoTrackSwitch() {
+const REF_KEY = 'portfolio:ref'
+
+// Reads the switches in the address, then removes them so visitors see a clean URL:
+//   ?notrack=1 / ?notrack=0  stop / restart counting this browser
+//   ?ref=resume              a tagged link (shown by name on the Dashboard, and attached to contact messages)
+function readUrlSwitches() {
   const params = new URLSearchParams(window.location.search)
-  if (!params.has('notrack')) return
-  if (params.get('notrack') === '0') store.remove(NOTRACK_KEY)
-  else store.set(NOTRACK_KEY, '1')
-  params.delete('notrack')
-  const query = params.toString()
-  window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : ''))
+  let ref = null
+  if (params.has('notrack')) {
+    if (params.get('notrack') === '0') store.remove(NOTRACK_KEY)
+    else store.set(NOTRACK_KEY, '1')
+    params.delete('notrack')
+  }
+  if (params.has('ref')) {
+    const value = (params.get('ref') || '').trim().toLowerCase()
+    if (/^[a-z0-9_-]{1,30}$/.test(value)) ref = value
+    params.delete('ref')
+  }
+  if (ref) {
+    try { sessionStorage.setItem(REF_KEY, ref) } catch { /* not remembered */ }
+  }
+  if (window.location.search) {
+    const query = params.toString()
+    window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : ''))
+  }
+  return ref
+}
+
+// The tagged link this visit started from (kept for the tab's session), for the contact form
+export function currentRef() {
+  try { return sessionStorage.getItem(REF_KEY) || '' } catch { return '' }
 }
 
 function shouldTrack() {
@@ -59,7 +82,7 @@ let enabled = false
 
 // Once per page load: count the view
 export function trackPageView() {
-  readNoTrackSwitch()
+  const ref = readUrlSwitches()
   enabled = shouldTrack()
   if (!enabled) return
 
@@ -74,7 +97,11 @@ export function trackPageView() {
   } catch { /* no referrer */ }
 
   const mobile = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 768
-  send({ e: 'view', newToday, referrer, device: mobile ? 'mobile' : 'desktop' })
+  // The browser's time-zone setting (e.g. "Asia/Kolkata"); the backend turns it into a country
+  let timeZone = ''
+  try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { /* unknown */ }
+
+  send({ e: 'view', newToday, referrer, ref, timeZone, device: mobile ? 'mobile' : 'desktop' })
 }
 
 // After the sections are on the page: note which ones get seen, and report them when the

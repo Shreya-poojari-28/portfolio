@@ -1456,17 +1456,24 @@ button {
 /* ==========================================================================
    Contact + footer
    ========================================================================== */
+/* Intro + links on the left, the form on the right; stacked on smaller screens */
 .contact {
   position: relative;
   overflow: hidden;
-  padding: clamp(32px, 6vw, 64px);
-  text-align: center;
+  padding: clamp(28px, 5vw, 56px);
   display: grid;
-  justify-items: center;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: start;
   background:
-    radial-gradient(500px 220px at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(500px 220px at 20% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
     var(--surface);
+}
+
+.contact__intro {
+  display: grid;
+  gap: 12px;
+  align-content: start;
 }
 
 .contact h2 {
@@ -1482,9 +1489,118 @@ button {
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin-top: 12px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.contact-form h3 {
+  font-size: 19px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Shown by the browser's own check only after a submit attempt */
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: #dc2626;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.contact-form .btn .spinner {
+  width: 14px;
+  height: 14px;
+}
+
+.contact-form__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #dc2626 12%, transparent);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* The spam trap stays out of sight and out of the tab order */
+.contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form--sent {
+  justify-items: start;
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================
