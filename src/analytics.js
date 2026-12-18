@@ -1,14 +1,17 @@
 // Privacy-friendly visit counting for the admin Dashboard.
 //
 // Sends only: "a page was viewed", whether it's this browser's first visit today, the site it
-// came from (e.g. linkedin.com), the tagged link if any (?ref=resume), the browser's time zone
-// (the backend turns it into a country), phone or computer, and which sections were viewed.
-// No cookies, no IDs, nothing personal. The backend only keeps daily totals.
+// came from (e.g. linkedin.com), the tagged link if any (?ref=resume), the browser's time zone,
+// phone or computer, and which sections were viewed. No cookies, no IDs, nothing personal.
+//
+// It goes to /api/track on this site (netlify/edge-functions/track.js), which adds the
+// approximate country, state and city Netlify works out from the network, then passes it on.
+// The IP address itself is never sent on or stored. The backend only keeps daily totals.
 //
 // Your own visits: open the site once with ?notrack=1 and this browser stops being counted
 // (?notrack=0 turns counting back on).
 
-const API = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+const TRACK_URL = '/api/track' // the edge function on this site, not the API directly
 const SECTIONS = ['about', 'skills', 'ai-tools', 'projects', 'experience', 'contact']
 const NOTRACK_KEY = 'portfolio:notrack'
 const LAST_VISIT_KEY = 'portfolio:lastVisit'
@@ -53,7 +56,7 @@ export function currentRef() {
 }
 
 function shouldTrack() {
-  if (!import.meta.env.PROD || !API) return false // never count local development
+  if (!import.meta.env.PROD) return false // never count local development
   if (/^(localhost|127\.|\[::1\])/.test(window.location.hostname)) return false
   if (navigator.webdriver) return false // automated browsers
   return store.get(NOTRACK_KEY) !== '1'
@@ -64,10 +67,10 @@ function send(payload, useBeacon = false) {
   const body = JSON.stringify(payload)
   try {
     if (useBeacon && navigator.sendBeacon) {
-      navigator.sendBeacon(`${API}/track`, new Blob([body], { type: 'text/plain' }))
+      navigator.sendBeacon(TRACK_URL, new Blob([body], { type: 'text/plain' }))
       return
     }
-    fetch(`${API}/track`, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => {})
+    fetch(TRACK_URL, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => {})
   } catch {
     /* counting must never break the site */
   }
@@ -97,7 +100,8 @@ export function trackPageView() {
   } catch { /* no referrer */ }
 
   const mobile = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 768
-  // The browser's time-zone setting (e.g. "Asia/Kolkata"); the backend turns it into a country
+  // The browser's time-zone setting (e.g. "Asia/Kolkata"): the backend's fallback for the
+  // country when the network location is missing
   let timeZone = ''
   try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { /* unknown */ }
 
