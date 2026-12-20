@@ -2,13 +2,13 @@ import { formatMonth, groupByCategory } from '../format'
 import { ArrowRight, FileIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from './Icons'
 
 // Everything a recruiter needs in the first screen: who, what, proof, and how to reach out.
-export default function Hero({ profile, skills, projects, experiences }) {
+export default function Hero({ profile, skills, projects, workProjects = [], experiences }) {
   const categories = groupByCategory(skills).map((g) => g.category)
 
-  // Unique technologies across skills and projects: a quick sense of range
+  // Unique technologies across skills and projects (personal and work): a quick sense of range
   const techCount = new Set([
     ...skills.map((s) => s.name.toLowerCase()),
-    ...projects.flatMap((p) => p.technologies || []).map((t) => t.toLowerCase()),
+    ...[...projects, ...workProjects].flatMap((p) => p.technologies || []).map((t) => t.toLowerCase()),
   ]).size
 
   const latest = [...projects]

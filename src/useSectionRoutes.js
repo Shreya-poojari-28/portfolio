@@ -9,7 +9,7 @@ import { useEffect, useRef } from 'react'
 // - Old #section links still work and are tidied up to /<section>.
 // Links keep real hrefs ("/about"), so they also work without JavaScript and when opened in a new tab.
 
-const SECTIONS = ['about', 'skills', 'ai-tools', 'projects', 'experience', 'contact']
+const SECTIONS = ['about', 'skills', 'ai-tools', 'projects', 'professional-work', 'experience', 'contact']
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 

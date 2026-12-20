@@ -397,6 +397,7 @@ button {
   color: var(--text-2);
   font-weight: 500;
   font-size: 15px;
+  white-space: nowrap;
 }
 
 .nav__links a:hover {
@@ -414,7 +415,8 @@ button {
   display: none;
 }
 
-@media (max-width: 720px) {
+/* 7 section links need about 900px in one row; below that they move into the menu */
+@media (max-width: 900px) {
   .nav__actions {
     margin-left: auto;
   }
@@ -1190,6 +1192,69 @@ button {
   gap: 10px;
   margin-top: auto;
   padding-top: 6px;
+}
+
+/* ==========================================================================
+   Professional Work (projects built at a job)
+   ========================================================================== */
+.work-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 760px));
+  justify-content: start;
+}
+
+.work__company {
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Inline, so a long company name wraps like text instead of breaking into separate lines */
+.work__company svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+  color: var(--accent-text);
+}
+
+.work__label {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.work__list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--text-2);
+}
+
+.work__list svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--live);
+}
+
+.work__actions {
+  align-items: center;
+}
+
+.work__private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 /* ==========================================================================
