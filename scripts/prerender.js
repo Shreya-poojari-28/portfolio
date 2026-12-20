@@ -63,6 +63,7 @@ function buildSeo(data) {
   const name = p.name || 'Portfolio'
   const skills = data.skills || []
   const projects = data.projects || []
+  const workProjects = data.workProjects || []
   const experiences = data.experiences || []
   const current = experiences.find((e) => !e.endDate)
   // No role set on the Profile page yet? The current job's title is the next best thing
@@ -74,6 +75,7 @@ function buildSeo(data) {
   const topSkills = [...skills].sort((a, b) => b.level - a.level).slice(0, 4).map((s) => s.name)
   const sentences = [
     `${name}${role ? `, ${role}` : ''}${current ? ` at ${current.company}` : ''}${p.location || current?.location ? ` in ${p.location || current.location}` : ''}.`,
+    workProjects.length ? `Built ${listToText(workProjects.slice(0, 2).map((x) => x.name))} at work.` : '',
     projects.length ? `${projects.length} project${projects.length > 1 ? 's' : ''} including ${listToText(projects.slice(0, 2).map((x) => x.name))}.` : '',
     topSkills.length ? `Skills: ${listToText(topSkills)}.` : '',
   ].filter(Boolean)
@@ -111,6 +113,27 @@ function buildSeo(data) {
     }),
   }
 
+  // Work projects: what they are and where they were built (the code is private, so no source link)
+  const workList = workProjects.length && {
+    '@type': 'ItemList',
+    name: `Professional work by ${name}`,
+    itemListElement: workProjects.map((x, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: x.name,
+        ...(x.description && { description: x.description }),
+        ...(x.liveUrl && { url: x.liveUrl }),
+        ...(x.screenshots?.[0] && { image: x.screenshots[0] }),
+        ...(x.technologies?.length && { keywords: x.technologies.join(', ') }),
+        ...(x.completedOn && { dateCreated: x.completedOn }),
+        ...(x.company && { sourceOrganization: { '@type': 'Organization', name: x.company } }),
+        contributor: { '@id': person['@id'] },
+      },
+    })),
+  }
+
   const projectList = projects.length && {
     '@type': 'ItemList',
     name: `Projects by ${name}`,
@@ -137,6 +160,7 @@ function buildSeo(data) {
       { '@type': 'ProfilePage', name: title, description, ...(url && { url }), mainEntity: { '@id': person['@id'] }, dateModified: new Date().toISOString() },
       person,
       ...(projectList ? [projectList] : []),
+      ...(workList ? [workList] : []),
     ],
   }
 

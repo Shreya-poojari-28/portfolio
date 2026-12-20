@@ -6,6 +6,7 @@ import Experience from './components/Experience'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
+import WorkProjects from './components/WorkProjects'
 import Skills from './components/Skills'
 import { ErrorScreen, Skeleton } from './components/States'
 import SiteFooter from './components/SiteFooter'
@@ -54,6 +55,7 @@ export default function App({ initialData = null }) {
 
   const skills = data?.skills || []
   const projects = data?.projects || []
+  const workProjects = data?.workProjects || []
   const experiences = data?.experiences || []
   const aiTools = data?.aiTools || []
 
@@ -63,6 +65,7 @@ export default function App({ initialData = null }) {
     { href: '/skills', label: 'Skills', show: skills.length > 0 },
     { href: '/ai-tools', label: 'AI Tools', show: aiTools.length > 0 },
     { href: '/projects', label: 'Projects', show: projects.length > 0 },
+    { href: '/professional-work', label: 'Work', show: workProjects.length > 0 },
     { href: '/experience', label: 'Experience', show: experiences.length > 0 },
     { href: '/contact', label: 'Contact', show: true },
   ].filter((l) => l.show)
@@ -77,11 +80,12 @@ export default function App({ initialData = null }) {
         {status === 'loading' && !data && <Skeleton slow={slow} />}
         {data && (
           <>
-            <Hero profile={profile} skills={skills} projects={projects} experiences={experiences} />
+            <Hero profile={profile} skills={skills} projects={projects} workProjects={workProjects} experiences={experiences} />
             {profile.about && <About profile={profile} />}
             {skills.length > 0 && <Skills skills={skills} />}
             {aiTools.length > 0 && <AiTools tools={aiTools} />}
             {projects.length > 0 && <Projects projects={projects} />}
+            {workProjects.length > 0 && <WorkProjects projects={workProjects} />}
             {experiences.length > 0 && <Experience experiences={experiences} />}
             <Contact profile={profile} />
           </>

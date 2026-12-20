@@ -12,7 +12,7 @@
 // (?notrack=0 turns counting back on).
 
 const TRACK_URL = '/api/track' // the edge function on this site, not the API directly
-const SECTIONS = ['about', 'skills', 'ai-tools', 'projects', 'experience', 'contact']
+const SECTIONS = ['about', 'skills', 'ai-tools', 'projects', 'professional-work', 'experience', 'contact']
 const NOTRACK_KEY = 'portfolio:notrack'
 const LAST_VISIT_KEY = 'portfolio:lastVisit'
 
