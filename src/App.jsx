@@ -10,6 +10,7 @@ import WorkProjects from './components/WorkProjects'
 import Skills from './components/Skills'
 import { ErrorScreen, Skeleton } from './components/States'
 import SiteFooter from './components/SiteFooter'
+import Tools from './components/Tools'
 import { mergeFooter, mergeProfile, usePortfolio } from './usePortfolio'
 import { useSectionRoutes } from './useSectionRoutes'
 import { trackSections } from './analytics'
@@ -58,12 +59,14 @@ export default function App({ initialData = null }) {
   const workProjects = data?.workProjects || []
   const experiences = data?.experiences || []
   const aiTools = data?.aiTools || []
+  const tools = data?.tools || []
 
   // Links only for sections that actually have content
   const links = [
     { href: '/about', label: 'About', show: Boolean(profile.about) },
     { href: '/skills', label: 'Skills', show: skills.length > 0 },
     { href: '/ai-tools', label: 'AI Tools', show: aiTools.length > 0 },
+    { href: '/tools', label: 'Tools', show: tools.length > 0 },
     { href: '/projects', label: 'Projects', show: projects.length > 0 },
     { href: '/professional-work', label: 'Work', show: workProjects.length > 0 },
     { href: '/experience', label: 'Experience', show: experiences.length > 0 },
@@ -84,6 +87,7 @@ export default function App({ initialData = null }) {
             {profile.about && <About profile={profile} />}
             {skills.length > 0 && <Skills skills={skills} />}
             {aiTools.length > 0 && <AiTools tools={aiTools} />}
+            {tools.length > 0 && <Tools tools={tools} />}
             {projects.length > 0 && <Projects projects={projects} />}
             {workProjects.length > 0 && <WorkProjects projects={workProjects} />}
             {experiences.length > 0 && <Experience experiences={experiences} />}

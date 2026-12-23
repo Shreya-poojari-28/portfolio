@@ -415,8 +415,8 @@ button {
   display: none;
 }
 
-/* 7 section links need about 900px in one row; below that they move into the menu */
-@media (max-width: 900px) {
+/* 8 section links need about 1000px in one row; below that they move into the menu */
+@media (max-width: 1000px) {
   .nav__actions {
     margin-left: auto;
   }
