@@ -415,8 +415,8 @@ button {
   display: none;
 }
 
-/* 7 section links need about 900px in one row; below that they move into the menu */
-@media (max-width: 900px) {
+/* 8 section links need about 1000px in one row; below that they move into the menu */
+@media (max-width: 1000px) {
   .nav__actions {
     margin-left: auto;
   }
@@ -1197,9 +1197,9 @@ button {
 /* ==========================================================================
    Professional Work (projects built at a job)
    ========================================================================== */
-.work-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 760px));
-  justify-content: start;
+/* Work screenshots are wide browser captures (about 1280x550), so the cover is wider than for projects */
+.work .project__cover {
+  aspect-ratio: 16 / 7;
 }
 
 .work__company {
